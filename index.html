@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aurora AI is a multi-persona tutor designed for focused learning across general topics, mathematics, code, and science."
+    />
+    <meta name="theme-color" content="#ede8dc" />
+    <title>Aurora AI — Multi-Persona Tutor</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap");
+
+      :root {
+        color-scheme: light;
+        --paper: #ede8dc;
+        --ink: #20221f;
+        --muted: #6e716b;
+        --line: rgba(32, 34, 31, 0.18);
+        --orange: #d9683a;
+        --sage: #879878;
+        --cream: #f7f3e9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          linear-gradient(rgba(32, 34, 31, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(32, 34, 31, 0.035) 1px, transparent 1px),
+          var(--paper);
+        background-size: 32px 32px;
+        color: var(--ink);
+        font-family: "DM Mono", monospace;
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+        content: "";
+        opacity: 0.14;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 86px;
+        border-bottom: 1px solid var(--line);
+        animation: reveal 700ms ease both;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+      }
+
+      .brand-mark::after {
+        width: 12px;
+        height: 12px;
+        border-radius: 50% 50% 50% 2px;
+        background: var(--orange);
+        content: "";
+        transform: rotate(-45deg);
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--muted);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--sage);
+        box-shadow: 0 0 0 4px rgba(135, 152, 120, 0.18);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.42fr) minmax(280px, 0.58fr);
+        min-height: 610px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 76px 8vw 76px 0;
+        border-right: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 30px;
+        color: var(--orange);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        animation: reveal 700ms 100ms ease both;
+      }
+
+      .eyebrow::before {
+        width: 42px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1 {
+        max-width: 820px;
+        margin: 0;
+        font-family: "Fraunces", serif;
+        font-size: clamp(4rem, 9.3vw, 8.4rem);
+        font-weight: 500;
+        letter-spacing: -0.065em;
+        line-height: 0.82;
+        animation: reveal 800ms 180ms ease both;
+      }
+
+      h1 em {
+        display: block;
+        color: var(--orange);
+        font-weight: 500;
+      }
+
+      .intro {
+        max-width: 610px;
+        margin: 42px 0 0 15%;
+        color: var(--muted);
+        font-size: clamp(0.82rem, 1.2vw, 1rem);
+        line-height: 1.85;
+        animation: reveal 800ms 260ms ease both;
+      }
+
+      .hero-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 54px 0 54px 42px;
+        animation: reveal 800ms 320ms ease both;
+      }
+
+      .panel-label {
+        color: var(--muted);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .orbit {
+        position: relative;
+        display: grid;
+        width: min(100%, 270px);
+        aspect-ratio: 1;
+        margin: 38px auto;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+      }
+
+      .orbit::before,
+      .orbit::after {
+        position: absolute;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .orbit::before {
+        inset: 18%;
+      }
+
+      .orbit::after {
+        inset: 36%;
+        background: var(--orange);
+        border-color: var(--orange);
+      }
+
+      .orbit-point {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        border: 3px solid var(--paper);
+        border-radius: 50%;
+        background: var(--ink);
+        box-shadow: 0 0 0 1px var(--ink);
+      }
+
+      .orbit-point:nth-child(1) { top: 9%; left: 31%; }
+      .orbit-point:nth-child(2) { top: 43%; right: -1%; background: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
+      .orbit-point:nth-child(3) { bottom: 4%; left: 42%; background: var(--sage); box-shadow: 0 0 0 1px var(--sage); }
+      .orbit-point:nth-child(4) { top: 47%; left: 17%; }
+
+      .panel-note {
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.7;
+      }
+
+      .personas {
+        padding: 92px 0 112px;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: 0.7fr 1.3fr;
+        gap: 40px;
+        align-items: end;
+        margin-bottom: 52px;
+      }
+
+      .section-index {
+        color: var(--orange);
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        max-width: 700px;
+        margin: 0;
+        font-family: "Fraunces", serif;
+        font-size: clamp(2.4rem, 5vw, 5.2rem);
+        font-weight: 500;
+        letter-spacing: -0.045em;
+        line-height: 0.98;
+      }
+
+      .persona-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        border-top: 1px solid var(--line);
+      }
+
+      .persona {
+        position: relative;
+        min-height: 280px;
+        padding: 30px 28px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        transition: background 200ms ease, transform 200ms ease;
+      }
+
+      .persona:nth-child(1),
+      .persona:nth-child(4) {
+        grid-column: span 7;
+      }
+
+      .persona:nth-child(2),
+      .persona:nth-child(3) {
+        grid-column: span 5;
+      }
+
+      .persona:hover {
+        z-index: 1;
+        background: var(--cream);
+        transform: translateY(-5px);
+      }
+
+      .persona-number {
+        color: var(--muted);
+        font-size: 0.66rem;
+      }
+
+      .persona h3 {
+        margin: 56px 0 16px;
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.9rem, 3vw, 3.2rem);
+        font-weight: 500;
+        letter-spacing: -0.035em;
+      }
+
+      .persona p {
+        max-width: 460px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.76rem;
+        line-height: 1.75;
+      }
+
+      .persona-tag {
+        position: absolute;
+        right: 26px;
+        bottom: 24px;
+        color: var(--orange);
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 30px 0 42px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.68rem;
+        line-height: 1.6;
+      }
+
+      footer strong {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      @keyframes reveal {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .shell {
+          width: min(100% - 28px, 1180px);
+        }
+
+        .status span:last-child {
+          display: none;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-copy {
+          padding: 68px 0;
+          border-right: 0;
+        }
+
+        .intro {
+          margin-left: 8%;
+        }
+
+        .hero-panel {
+          min-height: 420px;
+          padding: 42px 0;
+          border-top: 1px solid var(--line);
+        }
+
+        .section-head {
+          grid-template-columns: 1fr;
+        }
+
+        .persona:nth-child(n) {
+          grid-column: 1 / -1;
+          min-height: 240px;
+          border-right: 0;
+        }
+
+        footer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <nav class="nav" aria-label="Primary navigation">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Aurora AI</div>
+        <div class="status"><span class="status-dot" aria-hidden="true"></span><span>Project preview online</span></div>
+      </nav>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow">A multi-persona learning system</div>
+            <h1 id="hero-title">Learn from <em>four minds.</em></h1>
+            <p class="intro">
+              Aurora adapts its teaching voice to the problem in front of you—clear guidance for everyday questions,
+              patient reasoning for mathematics, practical review for code, and intuition-first explanations for science.
+            </p>
+          </div>
+          <aside class="hero-panel" aria-label="Aurora persona system diagram">
+            <span class="panel-label">One model / four perspectives</span>
+            <div class="orbit" aria-hidden="true">
+              <span class="orbit-point"></span>
+              <span class="orbit-point"></span>
+              <span class="orbit-point"></span>
+              <span class="orbit-point"></span>
+            </div>
+            <p class="panel-note">
+              This deployment currently presents the Aurora project overview. The interactive chat source is not yet
+              included in the repository.
+            </p>
+          </aside>
+        </section>
+
+        <section class="personas" aria-labelledby="personas-title">
+          <div class="section-head">
+            <span class="section-index">01 — Teaching modes</span>
+            <h2 id="personas-title">The right kind of help, exactly when it matters.</h2>
+          </div>
+          <div class="persona-grid">
+            <article class="persona">
+              <span class="persona-number">A / 01</span>
+              <h3>Aurora</h3>
+              <p>Balanced, structured answers for research, writing, planning, and the questions between subjects.</p>
+              <span class="persona-tag">General assistant</span>
+            </article>
+            <article class="persona">
+              <span class="persona-number">M / 02</span>
+              <h3>Math</h3>
+              <p>Works through the reasoning step by step and helps identify where an approach went off course.</p>
+              <span class="persona-tag">Patient tutor</span>
+            </article>
+            <article class="persona">
+              <span class="persona-number">C / 03</span>
+              <h3>Code</h3>
+              <p>Reviews implementation details, traces bugs, and explains complexity, tradeoffs, and edge cases.</p>
+              <span class="persona-tag">Code mentor</span>
+            </article>
+            <article class="persona">
+              <span class="persona-number">S / 04</span>
+              <h3>Science</h3>
+              <p>Starts with an intuitive mental model, then builds toward the precise technical explanation.</p>
+              <span class="persona-tag">Science guide</span>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span><strong>Aurora AI</strong><br />A final-year computer science project.</span>
+        <span>Designed for focused, explainable learning.<br />Static project preview.</span>
+      </footer>
+    </div>
+  </body>
+</html>
